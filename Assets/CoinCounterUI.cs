@@ -29,6 +29,9 @@ public class CoinCounterUI : MonoBehaviour
 
     private void UpdateText(int coinCount)
     {
-        scoreText.text = "COINS: " + coinCount.ToString();
+        if (scoreText != null)
+        {
+            scoreText.text = "COINS: " + coinCount.ToString();
+        }
     }
 }
