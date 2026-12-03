@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// ゲーム全体の進行、コイン枚数の管理、およびクリア判定を統括するマネージャーコンポーネント。
+/// ゲーム全体の進行、コイン枚数の管理、クリア判定、
+/// およびシーンの切り替え（リトライ・タイトルへ戻る）を統括するマネージャーコンポーネント。
 /// </summary>
 public class GameManager : MonoBehaviour
 {
@@ -14,7 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string titleSceneName = "Title"; // タイトル画面のシーン名
 
     private int coinCount = 0; // 現在のコイン枚数
-    private bool isCleared = false; // クリア済みかどうかの変数
+    private bool isCleared = false; // クリア済みかどうか
 
     // コイン枚数が変わったときのイベント（新しい枚数を渡す）
     public event Action<int> OnCoinCountChanged;

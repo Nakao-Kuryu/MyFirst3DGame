@@ -23,8 +23,8 @@ public class PlatformPassengerHandler : MonoBehaviour
         // 接触したオブジェクトが「Rigidbody」を持っている場合
         if (collision.gameObject.TryGetComponent<Rigidbody>(out _))
         {
-            // プレイヤーの親を自分（MovingPlatform）ではなく、
-            // 親（rootTransform）に指定する
+            // 乗ってきたオブジェクトの親を、
+            // 自分（床の子オブジェクト）ではなく、親のRootにする
             collision.transform.SetParent(rootTransform);
         }
     }
