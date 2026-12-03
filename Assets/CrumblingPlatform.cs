@@ -41,7 +41,7 @@ public class CrumblingPlatform : MonoBehaviour
     }
 
     /// <summary>
-    /// 点滅警告、消滅、プレイヤーとの重複チェックを伴う安全な復活を制御する非同期処理。
+    /// 点滅警告、消滅、プレイヤーとの重なりチェックを伴う安全な復活を制御する非同期処理。
     /// </summary>
     private async Awaitable CrumbleSequenceAsync()
     {

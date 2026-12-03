@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// クリア画面を担当するUIコンポーネント
+/// クリア画面を担当するUIコンポーネント。
 /// GameManager のイベントを購読し、クリアしたときにクリア画面を表示する。
 /// </summary>
 public class ClearUI : MonoBehaviour

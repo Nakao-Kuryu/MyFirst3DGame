@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// ゲーム中の効果音を担当するコンポーネント
+/// ゲーム中の効果音を担当するコンポーネント。
 /// GameManager のイベントを購読し、コイン獲得時とクリア時に音を鳴らす。
 /// </summary>
 public class GameAudio : MonoBehaviour

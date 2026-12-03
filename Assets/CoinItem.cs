@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// ステージ上に配置されるコインの挙動を制御するコンポーネント。
-/// プレイヤーとの接触判定、スコア加算のトリガー、および自身の消滅処理を行う。
+/// プレイヤーとの接触判定、コイン枚数加算のトリガー、および自身の消滅処理を行う。
 /// </summary>
 public class CoinItem : MonoBehaviour
 {
@@ -12,7 +12,7 @@ public class CoinItem : MonoBehaviour
     void Start()
     {
         // シーン内から GameManager を1つ探す
-        // （FindObjectOfType は Unity 6 では非推奨なので、こちらを使う)
+        // （FindObjectOfType は Unity 6 では非推奨なので、こちらを使う）
         gameManager = FindAnyObjectByType<GameManager>();
     }
 

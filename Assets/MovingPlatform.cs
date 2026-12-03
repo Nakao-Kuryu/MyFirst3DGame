@@ -5,15 +5,14 @@ using UnityEngine;
 /// 自身および子オブジェクト全体を移動させる役割を持つ。
 /// レベルデザインにおいて、プレイヤーにタイミングを計らせるギミックとして使用。
 /// </summary>
-
 public class MovingPlatform : MonoBehaviour
 {
     [Header("移動の設定")]
     [SerializeField] private float speed = 2.0f; // 往復する移動速度
-    [SerializeField] private float distance = 5.0f; // 往復する最大距離
+    [SerializeField] private float distance = 5.0f; // 往復する距離（片道）
     [SerializeField] private Vector3 moveDirection = Vector3.right; // 移動する方向（ベクトル）
 
-    private Vector3 startPosition; //ゲーム開始時の初期位置
+    private Vector3 startPosition; // ゲーム開始時の初期位置
 
     void Start()
     {

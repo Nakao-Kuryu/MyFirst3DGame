@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// プレイヤーの移動、ジャンプを制御するコンポーネント。
-/// 入力検知はUpdate、物理演算はFixedUpdateに分離し、フレームレート非依存の挙動を保証。
+/// 入力検知はUpdate、物理演算はFixedUpdateに分離し、フレームレートの影響を受けにくくしている。
 /// </summary>
 public class PlayerController : MonoBehaviour
 {
@@ -88,13 +88,13 @@ public class PlayerController : MonoBehaviour
             isJumpRequested = false; // トリガーを消費
         }
 
-        // 次の物理計算の接触判定を任せるため、一旦「空中」に戻す。
+        // 次の物理計算での接触判定に任せるため、一旦「空中」に戻す。
         isGrounded = false;
     }
 
     /// <summary>
     /// 何かに触れ続けている間、物理演算のたびに呼ばれる。
-    /// 触れている面の中に上向きの面（床）があれば接地とみなす
+    /// 触れている面の中に上向きの面（床）があれば接地とみなす。
     /// </summary>
     void OnCollisionStay(Collision collision)
     {

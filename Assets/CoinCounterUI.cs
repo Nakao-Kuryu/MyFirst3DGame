@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// コイン枚数の表示を担当するUIコンポーネント
+/// コイン枚数の表示を担当するUIコンポーネント。
 /// GameManager のイベントを購読し、枚数が変わったときだけ表示を更新する。
 /// </summary>
 public class CoinCounterUI : MonoBehaviour

@@ -9,11 +9,11 @@ public class CameraFollow : MonoBehaviour
     [Header("追従の設定")]
     [SerializeField] private Transform target; // 追従対象のオブジェクト（プレイヤー）
     [SerializeField] private Vector3 offset; // ターゲットからの相対距離
-    [SerializeField] private float smoothSpeed = 5.0f; // 亀田が追従する滑らかさ
+    [SerializeField] private float smoothSpeed = 5.0f; // カメラが追従する滑らかさ
 
     void LateUpdate()
     {
-        // ターゲットが未設定（Null）の場合の安全対策
+        // ターゲットが未設定（null）の場合の安全対策
         if (target == null) return;
 
         // 目標とするカメラの座標を計算
