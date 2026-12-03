@@ -121,6 +121,9 @@ public class PlayerController : MonoBehaviour
         isJumpRequested = false;
 
         // 移動の勢いを止める
-        rb.linearVelocity = Vector3.zero;
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector3.zero;
+        }
     }
 }
