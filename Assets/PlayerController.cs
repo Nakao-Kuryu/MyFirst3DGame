@@ -7,8 +7,9 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("移動・ジャンプの設定")]
-    [SerializeField] private float speed = 5.0f; // 移動時に加える力の大きさ
+    [SerializeField] private float speed = 5.0f; // 移動の速さ
     [SerializeField] private float jumpForce = 5.0f; // ジャンプ時の瞬間的な上方向への力
+    [SerializeField] private float airControl = 0.1f; // 空中での入力の効きやすさ
 
     [Header("接地判定の設定")]
     [SerializeField] private float groundNormalThreshold = 0.7f; // 面の法線のyがこれより大きければ床とみなす
@@ -78,8 +79,17 @@ public class PlayerController : MonoBehaviour
     {
         if (rb == null) return;
 
-        Vector3 movement = new Vector3(moveH, 0.0f, moveV);
-        rb.AddForce(movement * speed);
+        // 今の速度を取り出す（縦の速度=ジャンプや落下は残したい）
+        Vector3 velocity = rb.linearVelocity;
+
+        // 地上ではすぐに、空中では少しずつ入力の速度に近づける（空中の勢いを残すため）
+        float control = (isGrounded ? 1f : airControl);
+
+        // 横の速度だけ、入力で決める（縦はジャンプ・重力に任せる）
+        velocity.x = Mathf.Lerp(velocity.x, moveH * speed, control);
+        velocity.z = Mathf.Lerp(velocity.z, moveV * speed, control);
+
+        rb.linearVelocity = velocity;
 
         // フラグが立っていた場合のみ物理力を加える
         if (isJumpRequested)
