@@ -6,6 +6,7 @@ using UnityEngine;
 /// </summary>
 public class PlatformPassengerHandler : MonoBehaviour
 {
+    [SerializeField] private float passengerNormalThreshold = -0.7f; // 法線のyがこの値より小さければ（十分に下向きなら）、上に乗っているとみなす
     private Transform rootTransform;
 
     void Start()
@@ -20,12 +21,20 @@ public class PlatformPassengerHandler : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        // 接触したオブジェクトが「Rigidbody」を持っている場合
-        if (collision.gameObject.TryGetComponent<Rigidbody>(out _))
+        // 接触したオブジェクトが「Rigidbody」を持っていない場合
+        if (!collision.gameObject.TryGetComponent<Rigidbody>(out _)) return;
+
+        for (int i = 0; i < collision.contactCount; i++)
         {
+            Vector3 normal = collision.GetContact(i).normal;
+
             // 乗ってきたオブジェクトの親を、
             // 自分（床の子オブジェクト）ではなく、親のRootにする
-            collision.transform.SetParent(rootTransform);
+            if (normal.y < passengerNormalThreshold)
+            {
+                collision.transform.SetParent(rootTransform);
+                return;
+            }
         }
     }
 
