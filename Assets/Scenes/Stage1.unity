@@ -3377,7 +3377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3d36c2a4e09a8e489813009569f6adf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformPassengerHandler
-  passengerNormalThreshold: 0.7
+  passengerNormalThreshold: -0.7
 --- !u!23 &2085494867
 MeshRenderer:
   m_ObjectHideFlags: 0
